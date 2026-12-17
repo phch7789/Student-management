@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Management</title>
+
+<!-- =========================
+     PART 1: CSS
+     ========================= -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; }
+  .container { width: 600px; border: 1px solid #aaa; padding: 20px; }
+  h1 { margin: 0 0 20px 0; }
+  input, select { width: 100%; padding: 14px; margin-bottom: 10px; box-sizing: border-box; font-size: 16px; border: 1px solid #aaa; }
+  .btn { background: #1b6e1b; color: #fff; border: none; padding: 12px 16px; font-size: 16px; cursor: pointer; }
+  .btn:hover { background: #145214; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+  th, td { border: 1px solid #ccc; padding: 14px 10px; text-align: left; }
+  th { background: #ddd; }
+  td .btn { padding: 10px 14px; margin-right: 4px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<!-- =========================
+     PART 2: HTML
+     ========================= -->
+<div class="container">
+  <h1>Student Management</h1>
+
+  <input type="number" id="id" placeholder="Student ID">
+  <input type="text" id="name" placeholder="Student Name">
+  <input type="number" id="age" placeholder="Student Age">
+
+  <select id="gender">
+    <option value="">Select Gender</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+  </select>
+
+  <button class="btn" id="addBtn" onclick="addStudent()">Add Student</button>
+  <button class="btn hidden" id="updateBtn" onclick="updateStudent()">Update Student</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+</div>    
+<!-- =========================
+     PART 3: JAVASCRIPT
+     ========================= -->
+<script>
+  // 1. Data (array of objects)
+  let students = [
+    { id: 1, name: "sok", age: 20, gender: "Male" },
+    { id: 2, name: "maly", age: 25, gender: "Female" }
+  ];
+
+  let editIndex = -1;
+
+  const idEl = document.getElementById("id");
+  const nameEl = document.getElementById("name");
+  const ageEl = document.getElementById("age");
+  const genderEl = document.getElementById("gender");
+
+  // 2. Load data to table
+  function loadTable() {
+    const body = document.getElementById("tableBody");
+    body.innerHTML = "";
+
+    students.forEach(function (s, i) {
+      body.innerHTML += `
+        <tr>
+          <td>${s.id}</td>
+          <td>${s.name}</td>
+          <td>${s.age}</td>
+          <td>${s.gender}</td>
+          <td>
+            <button class="btn" onclick="editStudent(${i})">
+              <i class="fa-regular fa-pen-to-square"></i>
+            </button>
+            <button class="btn" onclick="deleteStudent(${i})">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  // 3. Show Add Mode
+  function showAddMode() {
+    editIndex = -1;
+    idEl.value = "";
+    nameEl.value = "";
+    ageEl.value = "";
+    genderEl.value = "";
+    idEl.disabled = false;
+    document.getElementById("updateBtn").classList.add("hidden");
+    document.getElementById("addBtn").classList.remove("hidden");
+  }
+
+  // 4. Validate
+  function validate() {
+    if (!idEl.value || !nameEl.value.trim()  || !ageEl.value || !genderEl.value) {
+      alert("Please fill all fields");
+      return false;
+    }
+    return true;
+  }
+
+  // 5. Add Student
+  function addStudent() {
+    if (!validate()) return;
+
+    const id = Number(idEl.value);
+
+    if (students.some(s => s.id === id)) {
+      alert("ID already exists");
+      return;
+    }
+
+    students.push({
+      id: id,
+      name: nameEl.value.trim(),
+      age: Number(ageEl.value),
+      gender: genderEl.value
+    });
+
+    showAddMode();
+    loadTable();
+  }
+
+  // 6. Edit Student
+  function editStudent(i) {
+    const s = students[i];
+    idEl.value = s.id;
+    nameEl.value = s.name;
+    ageEl.value = s.age;
+    genderEl.value = s.gender;
+    idEl.disabled = true;
+    editIndex = i;
+
+    document.getElementById("addBtn").classList.add("hidden");
+    document.getElementById("updateBtn").classList.remove("hidden");
+  }
+
+  // 7. Update Student
+  function updateStudent() {
+    if (editIndex === -1) {
+      alert("Please select a student to edit");
+      return;
+    }
+
+    if (!validate()) return;
+
+    students[editIndex].name = nameEl.value.trim();
+    students[editIndex].age = Number(ageEl.value);
+    students[editIndex].gender = genderEl.value;
+
+    showAddMode();
+    loadTable();
+  }
+
+  // 8. Delete Student
+  function deleteStudent(i) {
+    if (confirm("Delete this student?")) {
+      students.splice(i, 1);
+      showAddMode();
+      loadTable();
+    }
+  }
+
+  // 9. Run Program
+  loadTable();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
